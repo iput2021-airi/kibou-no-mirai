@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>勤怠・シフト・交通費アプリ（デモ）</title>
+  <link rel="stylesheet" href="m.css">
+</head>
+<body>
+  <!-- LOGIN MODAL (initial) -->
+  <div id="loginModal" class="modal show">
+    <div class="modal-card login-card">
+      <h2>サインイン</h2>
+      <p class="muted">デモ用：ユーザーを選んでログインしてください</p>
+
+      <label>アカウント</label>
+      <select id="loginUser"></select>
+
+      <label>ロール</label>
+      <select id="loginRole">
+        <option value="user">ユーザー</option>
+        <option value="admin">管理者</option>
+      </select>
+
+      <div class="row" style="margin-top:10px">
+        <button id="btnLogin" class="btn primary">ログイン</button>
+        <button id="btnGuest" class="btn ghost">ゲストで見る</button>
+      </div>
+      <div class="muted small" style="margin-top:8px">※ データはブラウザに保存されます</div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="app" aria-hidden="true">
+    <header class="topbar">
+      <div class="brand">
+        <h1>勤怠・シフト管理</h1>
+        <div class="muted small">デモ — ローカル保存</div>
+      </div>
+
+      <div class="controls">
+        <div class="meName" id="meName">-</div>
+        <div class="muted small" id="meRole">-</div>
+        <button id="btnOpenProfile" class="btn ghost">切替</button>
+        <button id="btnLogout" class="btn outline">ログアウト</button>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <!-- Left: Calendar -->
+      <section class="card calendar-card">
+        <div class="cal-header">
+          <div>
+            <button id="prevMonth" class="icon-btn">←</button>
+            <span id="calTitle" class="cal-title"></span>
+            <button id="nextMonth" class="icon-btn">→</button>
+          </div>
+          <div class="row">
+            <button id="btnToday" class="btn small">今日</button>
+            <select id="viewUserSelect" class="tiny"></select>
+          </div>
+        </div>
+
+        <div id="calendar" class="calendar-grid"></div>
+      </section>
+
+      <!-- Right: side panel -->
+      <aside class="card side-panel">
+        <div class="section">
+          <h4>打刻（店舗名必須）</h4>
+          <input id="clockLocation" placeholder="店舗名を入力" />
+          <div class="row" style="margin-top:8px">
+            <button id="btnClockIn" class="btn primary">出勤</button>
+            <button id="btnClockOut" class="btn">退勤</button>
+            <button id="btnRecords" class="btn outline">履歴を見る</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h4>希望休</h4>
+          <input type="date" id="offDate" />
+          <textarea id="offReason" placeholder="理由（任意）"></textarea>
+          <div class="row" style="margin-top:8px">
+            <button id="btnRequestOff" class="btn">提出</button>
+            <button id="btnCancelOff" class="btn ghost">取消</button>
+          </div>
+        </div>
+
+        <div class="section admin-only">
+          <h4>保留中の希望休（管理者）</h4>
+          <div id="pendingList" class="list"></div>
+        </div>
+
+        <div class="section">
+          <h4>交通費</h4>
+          <input type="date" id="txDate" />
+          <input type="number" id="txAmount" placeholder="金額（円）" />
+          <input type="text" id="txNote" placeholder="経路・備考" />
+          <div class="row" style="margin-top:8px">
+            <button id="btnAddTx" class="btn">追加</button>
+            <button id="btnClearTx" class="btn ghost">クリア</button>
+          </div>
+          <div class="muted small" style="margin-top:8px">月別合計</div>
+          <select id="txMonth"></select>
+          <div id="txTotals" class="list" style="margin-top:6px"></div>
+        </div>
+
+        <div class="section">
+          <h4>エクスポート</h4>
+          <button id="btnExportCSV" class="btn">シフトCSV出力</button>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="footer muted small">デモアプリ — ローカル保存（localStorage）で動作します</footer>
+  </div>
+
+  <!-- ASSIGN MODAL -->
+  <div id="assignModal" class="modal">
+    <div class="modal-card">
+      <h3 id="assignDateLabel">日付</h3>
+      <label>ユーザー</label>
+      <select id="assignUserModal"></select>
+      <label>時間帯</label>
+      <input id="assignSlotModal" placeholder="例：9:00-17:00" />
+      <label>配属先</label>
+      <input id="assignLocationModal" placeholder="店舗名" />
+      <div class="row" style="margin-top:10px">
+        <button id="btnSaveAssign" class="btn primary">保存</button>
+        <button id="btnCloseAssign" class="btn ghost">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECORDS PAGE (in-page view) -->
+  <div id="recordsModal" class="modal">
+    <div class="modal-card" style="min-width:680px;">
+      <h3>出勤履歴・交通費</h3>
+      <div style="display:flex;gap:12px;">
+        <div style="flex:1;">
+          <h4>出勤ログ</h4>
+          <table id="recordsTable" style="width:100%;border-collapse:collapse;">
+            <thead><tr><th>ユーザー</th><th>店舗</th><th>出勤</th><th>退勤</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div style="flex:1;">
+          <h4>交通費</h4>
+          <table id="txTable" style="width:100%;border-collapse:collapse;">
+            <thead><tr><th>ユーザー</th><th>日付</th><th>金額</th><th>備考</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px"><button id="btnCloseRecords" class="btn">閉じる</button></div>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+  <script src="m.js"></script>
+</body>
+</html>

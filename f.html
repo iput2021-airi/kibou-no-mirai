@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>勤怠管理アプリ（ユーザー版）</title>
+  <link rel="stylesheet" href="f.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ログインページ -->
+    <div id="loginPage" class="page active">
+      <h1>勤怠管理ログイン</h1>
+      <div class="card">
+        <input id="username" placeholder="ユーザー名" />
+        <input id="password" type="password" placeholder="パスワード" />
+        <button id="loginBtn">ログイン</button>
+        <button id="forgotBtn" class="link">パスワードを忘れた？</button>
+      </div>
+      <p class="note">仮アカウント：user1 / pass1, user2 / pass2, user3 / pass3</p>
+    </div>
+
+    <!-- 打刻ページ -->
+    <div id="punchPage" class="page">
+      <header>
+        <h2>打刻</h2>
+        <button id="logoutBtn" class="logout">ログアウト</button>
+      </header>
+
+      <div class="card">
+        <label>店舗名を入力</label>
+        <input id="storeInput" placeholder="例：渋谷店" />
+        <div class="punch-grid">
+          <button id="startBtn" class="big-btn">出勤</button>
+          <button id="breakStartBtn" class="big-btn">休憩開始</button>
+          <button id="breakEndBtn" class="big-btn">休憩終了</button>
+          <button id="endBtn" class="big-btn">退勤</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>打刻履歴</h3>
+        <div id="punchHistory" class="history"></div>
+      </div>
+    </div>
+
+    <!-- 希望休ページ -->
+    <div id="requestPage" class="page">
+      <header>
+        <h2>希望休提出</h2>
+      </header>
+      <div class="card">
+        <div class="cal-header">
+          <button id="prevMonth">&lt;</button>
+          <h3 id="monthLabel"></h3>
+          <button id="nextMonth">&gt;</button>
+        </div>
+        <div class="weekday-headers">
+          <div class="weekday sun">日</div>
+          <div class="weekday">月</div>
+          <div class="weekday">火</div>
+          <div class="weekday">水</div>
+          <div class="weekday">木</div>
+          <div class="weekday">金</div>
+          <div class="weekday sat">土</div>
+        </div>
+        <div id="calendar" class="calendar"></div>
+      </div>
+
+      <div class="card">
+        <button id="submitBtn">提出</button>
+        <button id="cancelBtn" class="cancel">キャンセル</button>
+      </div>
+
+      <div class="card">
+        <h3>提出履歴</h3>
+        <div id="requestHistory" class="history"></div>
+      </div>
+    </div>
+
+    <!-- 確定シフトページ -->
+    <div id="shiftPage" class="page">
+      <header>
+        <h2>確定シフト</h2>
+      </header>
+      <div class="card">
+        <h3>自分のシフト</h3>
+        <div id="myShift"></div>
+      </div>
+      <div class="card">
+        <h3>全体シフト</h3>
+        <div id="allShift"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下部ナビ -->
+  <div class="bottom-nav" id="bottomNav">
+    <button class="nav-btn active" data-page="punchPage">⏱<span>打刻</span></button>
+    <button class="nav-btn" data-page="requestPage">📅<span>希望休</span></button>
+    <button class="nav-btn" data-page="shiftPage">📋<span>シフト</span></button>
+  </div>
+
+  <script src="f.js"></script>
+</body>
+</html>
+
+<!-- ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
+  管理者側ページ（admin.html）をここに追加できます
+  完全版では、Firebase連携・管理承認・交通費連動などをここに統合します。
+  ▼ 例:
+include admin.html -->
+  

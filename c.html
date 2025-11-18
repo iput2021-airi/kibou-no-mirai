@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勤怠アプリ（フロント版）</title>
+<link rel="stylesheet" href="c.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- ログイン画面 -->
+  <div id="loginPage" class="page active">
+    <h1>勤怠ログイン</h1>
+    <input type="text" id="email" placeholder="メールアドレス">
+    <input type="password" id="password" placeholder="パスワード">
+    <button id="btnLogin" class="btn start">ログイン</button>
+  </div>
+
+  <!-- 管理者画面 -->
+  <div id="adminPage" class="page">
+    <h1>管理者画面</h1>
+    <button onclick="logout()" class="btn clear">ログアウト</button>
+
+    <h2>全ユーザー打刻履歴</h2>
+    <table id="adminLogTable">
+      <thead>
+        <tr><th>ユーザー</th><th>日付</th><th>時間</th><th>店舗名</th><th>種類</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>ユーザーシフト確認・決定</h2>
+    <table id="shiftAdminTable">
+      <thead>
+        <tr><th>ユーザー</th><th>日付</th><th>内容</th><th>状態</th><th>操作</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- ユーザー画面 -->
+  <div id="userPage" class="page">
+    <h1>ユーザー画面</h1>
+    <button onclick="logout()" class="btn clear">ログアウト</button>
+
+    <div class="time-card">
+      <label for="memoUser">店舗名・メモ：</label>
+      <input id="memoUser" type="text" placeholder="例：渋谷店">
+      <div class="btn-group">
+        <button onclick="addUserLog('出勤')" class="btn start">出勤</button>
+        <button onclick="addUserLog('休憩開始')" class="btn break">休憩開始</button>
+        <button onclick="addUserLog('休憩終了')" class="btn break">休憩終了</button>
+        <button onclick="addUserLog('退勤')" class="btn end">退勤</button>
+      </div>
+    </div>
+
+    <h2>自分の打刻履歴</h2>
+    <table id="userLogTable">
+      <thead>
+        <tr><th>日付</th><th>時間</th><th>店舗名</th><th>種類</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>カレンダーでシフト提出</h2>
+    <div id="calendar"></div>
+    <input type="text" id="shiftInput" placeholder="シフト内容">
+    <button onclick="submitShift()" class="btn break">提出</button>
+
+    <h3>提出済みシフト</h3>
+    <ul id="shiftList"></ul>
+  </div>
+
+</div>
+<script src="c.js"></script>
+</body>
+</html>

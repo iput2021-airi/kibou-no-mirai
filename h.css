@@ -1,0 +1,82 @@
+body {
+    font-family: "Hiragino Sans", sans-serif;
+    background: #f8f8f8;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: #333;
+  }
+  
+  .page {
+    padding-bottom: 80px; /* アイコン被り防止 */
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  header {
+    background: #222;
+    color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  input, button {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 8px;
+    border: none;
+  }
+  
+  button {
+    background: #444;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .btn-area {
+    margin-top: 10px;
+  }
+  
+  #calendar, #adminCalendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin: 10px;
+  }
+  
+  .day {
+    padding: 10px;
+    background: #fff;
+    border-radius: 6px;
+  }
+  
+  .day.sun { color: red; }
+  .day.sat { color: blue; }
+  .day.selected { background: gold; }
+  
+  #bottomNav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: #222;
+    padding: 10px 0;
+  }
+  
+  #bottomNav button {
+    background: none;
+    color: white;
+    font-size: 20px;
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  

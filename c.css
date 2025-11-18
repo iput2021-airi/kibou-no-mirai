@@ -1,0 +1,19 @@
+body { font-family:"Noto Sans JP",sans-serif; margin:0;padding:0; display:flex; justify-content:center; background:#f0f4f8; }
+.container { background:white; margin-top:20px; padding:20px; border-radius:16px; width:95%; max-width:420px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+h1 { color:#444; margin-bottom:12px; font-size:1.2em; }
+input { padding:10px; margin:5px 0; width:90%; border-radius:8px; border:1px solid #ccc; font-size:1em; }
+.btn { padding:10px 12px; margin:5px; border:none; border-radius:8px; cursor:pointer; color:white; font-weight:600; font-size:0.9em; }
+.start { background:#4caf50; } .break { background:#ff9800; } .end { background:#f44336; } .clear { background:#607d8b; }
+.page { display:none; }
+.page.active { display:block; }
+table { width:100%; border-collapse: collapse; margin:10px 0; font-size:0.85em; }
+th,td { border-bottom:1px solid #ddd; padding:6px; }
+th { background:#f3f3f3; }
+.time-card { background:#f9fafc; padding:15px; border-radius:12px; margin-bottom:20px;}
+.btn-group { display:flex; flex-wrap:wrap; gap:5px; justify-content:center;}
+ul { list-style:none; padding:0; font-size:0.85em;}
+#calendar { display:grid; grid-template-columns: repeat(7, 1fr); gap:4px; margin:10px 0;}
+.calendar-day { padding:10px; border-radius:6px; cursor:pointer; background:#eef; font-size:0.85em; position:relative; }
+.calendar-day.selected { border:2px solid #4caf50; }
+.calendar-day.submitted { background:#ffeb3b; } /* 提出済 */
+.calendar-day.approved { background:#4caf50; color:white; } /* 承認済 */

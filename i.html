@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>勤怠・シフト管理システム</title>
+  <link rel="stylesheet" href="i.css">
+</head>
+<body>
+
+  <!-- ログイン画面 -->
+  <div id="loginPage" class="page active">
+    <h1>勤怠・シフト管理</h1>
+    <input id="username" placeholder="ユーザー名">
+    <input id="password" type="password" placeholder="パスワード">
+    <button id="loginBtn">ログイン</button>
+    <p>例：user1 / pass1　管理者：admin1 / adminpass1</p>
+  </div>
+
+  <!-- メイン画面 -->
+  <div id="mainPage" class="page hidden">
+
+    <header>
+      <h2 id="roleTitle"></h2>
+      <button id="logoutBtn">ログアウト</button>
+    </header>
+
+    <!-- ユーザー: 打刻 -->
+    <section id="page1" class="tab-page">
+      <h3>打刻</h3>
+      <input id="storeInput" placeholder="店舗名">
+      <div class="btn-group">
+        <button id="btnStart">出勤</button>
+        <button id="btnBreakStart">休憩開始</button>
+        <button id="btnBreakEnd">休憩終了</button>
+        <button id="btnEnd">退勤</button>
+      </div>
+      <ul id="recordList"></ul>
+    </section>
+
+    <!-- ユーザー: 希望休 -->
+    <section id="page2" class="tab-page hidden">
+      <h3>希望休提出</h3>
+      <div id="calendar"></div>
+      <div class="btn-group">
+        <button id="submitRequest">提出</button>
+        <button id="cancelRequest">キャンセル</button>
+      </div>
+    </section>
+
+    <!-- ユーザー: 確定シフト -->
+    <section id="page3" class="tab-page hidden">
+      <h3>確定シフト</h3>
+      <div id="shiftList"></div>
+    </section>
+
+    <!-- 管理者: 承認・記録閲覧 -->
+    <section id="adminPage" class="tab-page hidden">
+      <h3>管理者ページ</h3>
+      <div id="userList"></div>
+      <div id="adminDetail"></div>
+    </section>
+
+    <!-- ナビゲーションバー -->
+    <nav id="bottomNav">
+      <button class="tabBtn userOnly" data-tab="page1">🕒</button>
+      <button class="tabBtn" data-tab="page2">📅</button>
+      <button class="tabBtn" data-tab="page3">✅</button>
+      <button class="tabBtn adminOnly" data-tab="adminPage">⚙️</button>
+    </nav>
+  </div>
+
+  <script src="i.js"></script>
+</body>
+</html>

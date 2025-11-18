@@ -1,0 +1,59 @@
+:root {
+    --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2;
+    --accent:#6ee7b7; --glass: rgba(255,255,255,0.03);
+  }
+  
+  * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+  html, body { margin:0; background:#071026; color:#e6eef6; }
+  
+  .app { max-width:1200px; margin:30px auto; padding:20px; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  header h1 { margin:0; font-size:22px; }
+  .controls { display:flex; gap:10px; align-items:center; }
+  
+  .card {
+    background:linear-gradient(180deg,var(--card),#071022);
+    border-radius:14px; padding:16px;
+    box-shadow:0 6px 18px rgba(2,6,23,0.6);
+    margin-bottom:14px;
+  }
+  .grid { display:grid; grid-template-columns:1fr 360px; gap:18px; }
+  
+  .btn {
+    padding:10px 14px; border-radius:10px; border:0;
+    background:var(--glass); color:var(--accent);
+    cursor:pointer; transition:transform .14s ease;
+  }
+  .btn.primary { background:linear-gradient(90deg,#0ea5a0,#34d399); color:#04211b; }
+  .btn:active { transform:translateY(2px); }
+  
+  label { display:block; font-size:13px; color:var(--muted); margin:8px 0 6px; }
+  input, textarea, select {
+    width:100%; padding:10px; border-radius:8px;
+    background:rgba(255,255,255,0.05); border:0; color:inherit;
+  }
+  textarea { resize:none; height:60px; }
+  
+  hr { border:none; border-top:1px solid rgba(255,255,255,0.05); margin:12px 0; }
+  
+  .log { max-height:200px; overflow:auto; padding:6px; background:rgba(255,255,255,0.02); border-radius:10px; }
+  .admin-list { display:flex; flex-direction:column; gap:10px; }
+  .flex-btns { display:flex; gap:8px; margin-top:8px; }
+  
+  .toast-wrap {
+    position:fixed; right:22px; bottom:22px;
+    display:flex; flex-direction:column; gap:10px; z-index:1000;
+  }
+  .toast {
+    background:#021022; padding:12px 14px; border-radius:10px;
+    border-left:4px solid var(--accent); animation:fadeIn .4s ease both;
+  }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+  
+  .muted { color:var(--muted); font-size:13px; }
+  .chip { background:rgba(255,255,255,0.04); padding:6px 10px; border-radius:999px; font-size:13px; }
+  
+  @media(max-width:940px) {
+    .grid { grid-template-columns:1fr; }
+  }
+  

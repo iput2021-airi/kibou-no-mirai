@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>勤怠管理アプリ</title>
+  <link rel="stylesheet" href="e.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ログイン -->
+    <section id="loginPage" class="page active">
+      <h1 class="logo">KINTAI</h1>
+      <div class="card login-card">
+        <label>ユーザー種別</label>
+        <select id="role">
+          <option value="user">ユーザー</option>
+          <option value="admin">管理者</option>
+        </select>
+        <label>ユーザー名</label>
+        <input type="text" id="username" placeholder="例）taro" />
+        <label>パスワード</label>
+        <input type="password" id="password" />
+        <button id="loginBtn" class="btn-primary">ログイン</button>
+        <button class="link" id="forgotPw">パスワードを忘れた？</button>
+      </div>
+    </section>
+
+    <!-- 打刻 -->
+    <section id="punchPage" class="page">
+      <h2>打刻</h2>
+      <div class="card">
+        <label>店舗名</label>
+        <input type="text" id="storeName" placeholder="店舗名を入力" />
+        <div class="punch-grid">
+          <button id="btnStart" class="btn-large">出勤</button>
+          <button id="btnBreakStart" class="btn-large">休憩開始</button>
+          <button id="btnBreakEnd" class="btn-large">休憩終了</button>
+          <button id="btnEnd" class="btn-large">退勤</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>打刻履歴</h3>
+        <div id="punchHistory" class="history"></div>
+      </div>
+    </section>
+
+    <!-- 希望休 -->
+    <section id="requestPage" class="page">
+      <h2>希望休提出</h2>
+      <div class="card">
+        <div class="cal-header">
+          <button id="prevMonth" class="icon-btn">←</button>
+          <span id="monthLabel"></span>
+          <button id="nextMonth" class="icon-btn">→</button>
+        </div>
+        <div class="weekday-headers">
+          <div class="weekday sun">日</div>
+          <div class="weekday">月</div>
+          <div class="weekday">火</div>
+          <div class="weekday">水</div>
+          <div class="weekday">木</div>
+          <div class="weekday">金</div>
+          <div class="weekday sat">土</div>
+        </div>
+        <div id="calendar" class="calendar"></div>
+        <div class="btn-group">
+          <button id="submitReq" class="btn-primary">提出</button>
+          <button id="cancelReq" class="btn-secondary">キャンセル</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>提出履歴</h3>
+        <div id="reqHistory" class="history"></div>
+      </div>
+    </section>
+
+    <!-- 確定シフト -->
+    <section id="shiftPage" class="page">
+      <h2>確定シフト</h2>
+      <div class="card">
+        <h3>自分のシフト</h3>
+        <div id="myShift"></div>
+      </div>
+      <div class="card">
+        <h3>全体シフト</h3>
+        <div id="allShift"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 下ナビ -->
+  <nav class="bottom-nav" id="bottomNav" style="display:none">
+    <button class="nav-btn active" data-page="punchPage">⏱<span>打刻</span></button>
+    <button class="nav-btn" data-page="requestPage">📅<span>希望休</span></button>
+    <button class="nav-btn" data-page="shiftPage">🗓<span>シフト</span></button>
+  </nav>
+
+  <script src="e.js"></script>
+</body>
+</html>

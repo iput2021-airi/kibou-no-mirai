@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>勤怠管理アプリ（統合版）</title>
+
+  <style>
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background: linear-gradient(135deg, #f5f5f5, #d8d8d8);
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.5em;
+      margin-bottom: 15px;
+    }
+
+    input, button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    button {
+      background: #222;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #444;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-around;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid #ccc;
+      padding: 10px 0;
+    }
+
+    .nav button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #555;
+      font-size: 0.9em;
+    }
+
+    .nav button.active {
+      color: #222;
+      font-weight: bold;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    #calendar, #adminCalendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .day {
+      padding: 10px;
+      border-radius: 10px;
+      background: #f8f8f8;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .day.sun { color: red; }
+    .day.sat { color: blue; }
+    .day.selected { background: #ffd700; }
+    .day.confirmed { background: #aaf; }
+
+    .history {
+      background: #f9f9f9;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    .admin-only {
+      background: #fafafa;
+      border-radius: 15px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ログインページ -->
+    <div id="loginPage" class="page active">
+      <h1>ログイン</h1>
+      <input id="username" placeholder="ユーザー名">
+      <input id="password" type="password" placeholder="パスワード">
+      <button id="loginBtn">ログイン</button>
+    </div>
+
+    <!-- ユーザー画面 -->
+    <div id="userPage" class="page">
+      <h1>勤怠管理</h1>
+      <input id="storeInput" placeholder="店舗名を入力">
+      <button id="startBtn">出勤</button>
+      <button id="breakStartBtn">休憩開始</button>
+      <button id="breakEndBtn">休憩終了</button>
+      <button id="endBtn">退勤</button>
+      <div class="history" id="punchHistory"></div>
+
+      <h2>希望休</h2>
+      <div id="monthLabel"></div>
+      <div>
+        <button id="prevMonth">←</button>
+        <button id="nextMonth">→</button>
+      </div>
+      <div id="calendar"></div>
+      <button id="submitBtn">提出</button>
+      <button id="cancelBtn">キャンセル</button>
+      <div class="history" id="requestHistory"></div>
+
+      <h2>シフト</h2>
+      <div class="history" id="myShift"></div>
+
+      <button id="logoutBtn">ログアウト</button>
+    </div>
+
+    <!-- 管理者画面 -->
+    <div id="adminPage" class="page">
+      <h1>管理者ページ</h1>
+      <button id="logoutAdmin">ログアウト</button>
+
+      <div class="admin-only">
+        <h2>ユーザー一覧</h2>
+        <div id="userList"></div>
+      </div>
+
+      <div class="admin-only">
+        <h2>希望休承認</h2>
+        <div id="adminCalendar"></div>
+      </div>
+
+      <div class="admin-only">
+        <h2>確定シフト</h2>
+        <div id="shiftManager"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="nav" id="bottomNav" style="display:none;">
+    <button data-page="userPage" class="nav-btn active">打刻</button>
+    <button data-page="userPage" class="nav-btn">希望休</button>
+    <button data-page="userPage" class="nav-btn">シフト</button>
+  </div>
+
+  <script>
+    // ------------------------------
+    // 共通データ
+    // ------------------------------
+    let currentUser = null;
+    let userRole = "user";
+    let requests = JSON.parse(localStorage.getItem("requests")) || {};
+    let punches = JSON.parse(localStorage.getItem("punches")) || {};
+    let shifts = JSON.parse(localStorage.getItem("shifts")) || {};
+
+    const accounts = [
+      { username: "user1", password: "1", role: "user" },
+      { username: "user2", password: "2", role: "user" },
+      { username: "user3", password: "3", role: "user" },
+      { username: "admin", password: "pass", role: "admin" }
+    ];
+
+    // ------------------------------
+    // ログイン処理
+    // ------------------------------
+    const loginBtn = document.getElementById("loginBtn");
+    loginBtn.onclick = () => {
+      const u = document.getElementById("username").value.trim();
+      const p = document.getElementById("password").value.trim();
+      const found = accounts.find(a => a.username === u && a.password === p);
+
+      if (!found) return alert("ユーザー名またはパスワードが違います");
+
+      currentUser = found.username;
+      userRole = found.role;
+
+      if (userRole === "admin") {
+        showPage("adminPage");
+        renderUserList();
+        renderAdminCalendar();
+        renderShiftManager();
+      } else {
+        showPage("userPage");
+        document.getElementById("bottomNav").style.display = "flex";
+        renderPunchHistory();
+        renderCalendar();
+        renderRequestHistory();
+        renderShift();
+      }
+    };
+
+    // ------------------------------
+    // ページ切り替え関数
+    // ------------------------------
+    function showPage(id) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    // ------------------------------
+    // ユーザー：打刻処理
+    // ------------------------------
+    function punch(type) {
+      const store = document.getElementById("storeInput").value.trim();
+      if (type === "出勤" && !store) return alert("店舗名を入力してください");
+      if (!punches[currentUser]) punches[currentUser] = [];
+
+      const time = new Date().toLocaleString("ja-JP");
+      punches[currentUser].push({ type, store, time });
+      localStorage.setItem("punches", JSON.stringify(punches));
+      renderPunchHistory();
+    }
+
+    document.getElementById("startBtn").onclick = () => punch("出勤");
+    document.getElementById("breakStartBtn").onclick = () => punch("休憩開始");
+    document.getElementById("breakEndBtn").onclick = () => punch("休憩終了");
+    document.getElementById("endBtn").onclick = () => punch("退勤");
+
+    function renderPunchHistory() {
+      const data = punches[currentUser] || [];
+      document.getElementById("punchHistory").innerHTML = data.map(
+        d => `<div>${d.time} - ${d.type}${d.store ? ` (${d.store})` : ""}</div>`
+      ).join("");
+    }
+
+    // ------------------------------
+    // ユーザー：希望休カレンダー
+    // ------------------------------
+    let currentDate = new Date();
+    const cal = document.getElementById("calendar");
+    const monthLabel = document.getElementById("monthLabel");
+
+    document.getElementById("prevMonth").onclick = () => { currentDate.setMonth(currentDate.getMonth() - 1); renderCalendar(); };
+    document.getElementById("nextMonth").onclick = () => { currentDate.setMonth(currentDate.getMonth() + 1); renderCalendar(); };
+
+    function renderCalendar() {
+      cal.innerHTML = "";
+      const y = currentDate.getFullYear();
+      const m = currentDate.getMonth();
+      monthLabel.textContent = `${y}年 ${m + 1}月`;
+      const firstDay = new Date(y, m, 1).getDay();
+      const lastDate = new Date(y, m + 1, 0).getDate();
+      for (let i = 0; i < firstDay; i++) cal.innerHTML += `<div></div>`;
+      for (let d = 1; d <= lastDate; d++) {
+        const date = `${y}/${m + 1}/${d}`;
+        const weekday = new Date(y, m, d).getDay();
+        const cls = weekday === 0 ? "sun" : weekday === 6 ? "sat" : "";
+        const selected = requests[currentUser]?.includes(date) ? "selected" : "";
+        cal.innerHTML += `<div class="day ${cls} ${selected}" data-date="${date}">${d}</div>`;
+      }
+      document.querySelectorAll("#calendar .day").forEach(day => {
+        day.onclick = () => toggleRequest(day.dataset.date);
+      });
+    }
+
+    function toggleRequest(date) {
+      if (!requests[currentUser]) requests[currentUser] = [];
+      const idx = requests[currentUser].indexOf(date);
+      if (idx >= 0) requests[currentUser].splice(idx, 1);
+      else requests[currentUser].push(date);
+      localStorage.setItem("requests", JSON.stringify(requests));
+      renderCalendar();
+      renderRequestHistory();
+    }
+
+    function renderRequestHistory() {
+      const list = requests[currentUser] || [];
+      document.getElementById("requestHistory").innerHTML = list.map(d => `<div>${d}</div>`).join("");
+    }
+
+    document.getElementById("submitBtn").onclick = () => alert("希望休を提出しました（仮）");
+    document.getElementById("cancelBtn").onclick = () => alert("提出をキャンセルしました（仮）");
+
+    // ------------------------------
+    // ユーザー：シフト表示
+    // ------------------------------
+    function renderShift() {
+      const data = shifts[currentUser] || [];
+      document.getElementById("myShift").innerHTML = data.length === 0
+        ? "まだ確定シフトがありません。"
+        : data.map(d => `<div>${d}：シフト確定 ✅</div>`).join("");
+    }
+
+    // ------------------------------
+    // 管理者：ユーザー一覧
+    // ------------------------------
+    function renderUserList() {
+      const list = document.getElementById("userList");
+      list.innerHTML = "";
+      Object.keys(requests).forEach(u => {
+        const div = document.createElement("div");
+        div.textContent = u;
+        div.onclick = () => { selectedUser = u; renderAdminCalendar(); renderShiftManager(); };
+        list.appendChild(div);
+      });
+    }
+
+    let selectedUser = "user1";
+
+    // ------------------------------
+    // 管理者：希望休承認
+    // ------------------------------
+    function renderAdminCalendar() {
+      const adminCal = document.getElementById("adminCalendar");
+      adminCal.innerHTML = "";
+      const y = currentDate.getFullYear();
+      const m = currentDate.getMonth();
+      const firstDay = new Date(y, m, 1).getDay();
+      const lastDate = new Date(y, m + 1, 0).getDate();
+      const req = requests[selectedUser] || [];
+      const conf = shifts[selectedUser] || [];
+
+      for (let i = 0; i < firstDay; i++) adminCal.innerHTML += `<div></div>`;
+      for (let d = 1; d <= lastDate; d++) {
+        const date = `${y}/${m + 1}/${d}`;
+        const selected = req.includes(date) ? "selected" : "";
+        const confirmed = conf.includes(date) ? "confirmed" : "";
+        const div = document.createElement("div");
+        div.className = `day ${selected} ${confirmed}`;
+        div.textContent = d;
+        div.onclick = () => toggleApproval(date);
+        adminCal.appendChild(div);
+      }
+    }
+
+    function toggleApproval(date) {
+      if (!shifts[selectedUser]) shifts[selectedUser] = [];
+      const idx = shifts[selectedUser].indexOf(date);
+      if (idx >= 0) shifts[selectedUser].splice(idx, 1);
+      else shifts[selectedUser].push(date);
+      localStorage.setItem("shifts", JSON.stringify(shifts));
+      renderAdminCalendar();
+      renderShiftManager();
+    }
+
+    function renderShiftManager() {
+      const list = document.getElementById("shiftManager");
+      const data = shifts[selectedUser] || [];
+      list.innerHTML = data.length === 0
+        ? `<div>まだ確定シフトはありません。</div>`
+        : data.map(d => `<div>${d}：${selectedUser} 確定 ✅</div>`).join("");
+    }
+
+    // ------------------------------
+    // ログアウト
+    // ------------------------------
+    document.getElementById("logoutBtn").onclick = () => location.reload();
+    document.getElementById("logoutAdmin").onclick = () => location.reload();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap');
+
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  background: linear-gradient(180deg, #f5f7fa 0%, #c3cfe2 100%);
+  color: #333;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  background: #fff;
+  margin-top: 40px;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 12px;
+  color: #444;
+}
+
+/* タブ切り替え */
+.tab-menu {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #e0e0e0;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.tab-btn.active {
+  background: #4caf50;
+  color: white;
+}
+
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}
+
+/* 勤怠カード */
+.time-card {
+  background: #f9fafc;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.memo-input {
+  font-size: 1em;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 90%;
+  margin: 10px 0 20px;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.start { background-color: #4caf50; }
+.break { background-color: #ff9800; }
+.end { background-color: #f44336; }
+.clear { background-color: #607d8b; margin-top: 10px; }
+
+/* 編集・削除ボタン */
+.edit-btn {
+  background-color: #2196f3;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  margin-right: 4px;
+}
+
+.delete-btn {
+  background-color: #f44336;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.85em;
+}
+
+.edit-btn:hover, .delete-btn:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+th, td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+  font-size: 0.95em;
+}
+
+th {
+  background-color: #f3f3f3;
+}

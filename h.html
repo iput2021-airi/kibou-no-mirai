@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>勤怠管理アプリ</title>
+  <link rel="stylesheet" href="h.css">
+</head>
+<body>
+
+  <!-- ログイン画面 -->
+  <div id="loginPage" class="page active">
+    <h1>勤怠管理アプリ</h1>
+    <input id="username" placeholder="ユーザー名">
+    <input id="password" type="password" placeholder="パスワード">
+    <button id="loginBtn">ログイン</button>
+
+    <p>サンプルユーザー: user1/pass1<br>管理者: admin1/adminpass1</p>
+  </div>
+
+  <!-- ユーザー画面 -->
+  <div id="userPage" class="page hidden">
+    <header><h2 id="userRole"></h2><button id="logoutBtn">ログアウト</button></header>
+
+    <!-- 打刻ページ -->
+    <section id="page1" class="tab-page">
+      <h3>打刻</h3>
+      <input id="storeInput" placeholder="店舗名を入力">
+      <div class="btn-area">
+        <button id="btnStart">出勤</button>
+        <button id="btnBreakStart">休憩開始</button>
+        <button id="btnBreakEnd">休憩終了</button>
+        <button id="btnEnd">退勤</button>
+      </div>
+      <h4>打刻履歴</h4>
+      <ul id="recordList"></ul>
+    </section>
+
+    <!-- 希望休ページ -->
+    <section id="page2" class="tab-page hidden">
+      <h3>希望休提出</h3>
+      <div id="calendar"></div>
+      <div class="btn-area">
+        <button id="submitRequest">提出</button>
+        <button id="cancelRequest">キャンセル</button>
+      </div>
+      <ul id="requestHistory"></ul>
+    </section>
+
+    <!-- シフトページ -->
+    <section id="page3" class="tab-page hidden">
+      <h3>確定シフト</h3>
+      <div id="shiftList"></div>
+    </section>
+
+    <!-- 管理者ページ -->
+    <section id="adminPage" class="tab-page hidden">
+      <h3>管理者ページ</h3>
+      <div id="userList"></div>
+      <div id="adminCalendar"></div>
+    </section>
+
+    <!-- 下アイコンメニュー -->
+    <nav id="bottomNav">
+      <button class="tabBtn" data-tab="page1">🕒</button>
+      <button class="tabBtn" data-tab="page2">📅</button>
+      <button class="tabBtn" data-tab="page3">📋</button>
+      <button class="tabBtn adminOnly" data-tab="adminPage">⚙️</button>
+    </nav>
+  </div>
+
+  <script src="h.js"></script>
+</body>
+</html>
